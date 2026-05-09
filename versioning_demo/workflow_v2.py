@@ -25,7 +25,7 @@ class OrderWorkflowV2:
 
         while workflow.time_ns() - start_ns < duration_ns:
             iteration += 1
-            # Breaking change #1: validate before every process step (v1 has no validation)
+            # Breaking change #1: validate before every step (v1 skips validation)
             await workflow.execute_activity(
                 validate_order,
                 start_to_close_timeout=timedelta(seconds=10),

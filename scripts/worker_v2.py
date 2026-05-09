@@ -43,9 +43,7 @@ async def main() -> None:
             ),
             use_worker_versioning=True,
         ),
-        workflow_runner=SandboxedWorkflowRunner(
-            restrictions=restrictions
-        ),
+        workflow_runner=SandboxedWorkflowRunner(restrictions=restrictions),
     )
 
     logging.info("Worker [bold red]v2.0[/] started, polling on %s", TASK_QUEUE)
